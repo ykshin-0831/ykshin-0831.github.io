@@ -246,7 +246,7 @@ footer{max-width:none;margin:0;border-top:0;background:var(--navy);color:#a9b8d0
 <header class="nav"><div class="in">
   <a class="brand" href="index.html">YK <b>Shin</b></a>
   <nav class="links" aria-label="Sections">
-    <a href="index.html#projects">Projects</a><a href="index.html#papers">Papers</a><a href="index.html#news">News</a><a href="index.html#background">Background</a><a href="index.html#skills">Tools</a>
+    <a href="index.html#projects">Projects</a><a href="index.html#papers">Papers</a><a href="index.html#background">Background</a><a href="index.html#skills">Tools</a><a href="index.html#news">News</a>
   </nav>
 </div></header>
 <main class="detail">
@@ -262,7 +262,7 @@ footer{max-width:none;margin:0;border-top:0;background:var(--navy);color:#a9b8d0
   <dt>Follow-up</dt><dd>Led to my sole-authored paper <a href="crash-early-warning.html">How Much of Crash Early Warning Is Early?</a>, which asks the general question with new models, data and evaluation.</dd>
   <dt>My role</dt><dd>I proposed the core signal. I wrote the refactored package, the corrected evaluation, the significance and surrogate checks, the forecast and follow-up studies, and the tests. Teammates built the original detector and the cross-coin analysis.</dd>
   <dt>Data</dt><dd>One-minute Binance klines for BTC, ETH, DOGE, AVAX and SOL, September 2020 to December 2024 (about 2.25 million rows per coin). BTC 2018 to 2020 and 2025 to 2026 held back for follow-up tests whose designs were written into the README before they were run.</dd>
-  <dt>Methods</dt><dd>Batched FFT features, XGBoost with a purged time split, equal-budget baselines, McNemar and circular-shift tests, IAAFT surrogates, HAR-X forecasts (QLIKE, Clark&ndash;West)</dd>
+  <dt>Methods</dt><dd>Batched FFT features, XGBoost with a purged time split, a regularized logistic baseline, equal-budget baselines, McNemar and circular-shift tests, exact Clopper&ndash;Pearson intervals, IAAFT surrogates, HAR-X forecasts (QLIKE, Clark&ndash;West), quantile regression with Diebold&ndash;Mariano tests</dd>
 </dl>
 
 <h2 id="question">Research question</h2>

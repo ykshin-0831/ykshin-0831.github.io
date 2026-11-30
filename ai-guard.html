@@ -246,27 +246,28 @@ footer{max-width:none;margin:0;border-top:0;background:var(--navy);color:#a9b8d0
 <header class="nav"><div class="in">
   <a class="brand" href="index.html">YK <b>Shin</b></a>
   <nav class="links" aria-label="Sections">
-    <a href="index.html#projects">Projects</a><a href="index.html#papers">Papers</a><a href="index.html#news">News</a><a href="index.html#background">Background</a><a href="index.html#skills">Tools</a>
+    <a href="index.html#projects">Projects</a><a href="index.html#papers">Papers</a><a href="index.html#background">Background</a><a href="index.html#skills">Tools</a><a href="index.html#news">News</a>
   </nav>
 </div></header>
 <main class="detail">
 <div class="band">
 <p class="crumb"><a href="index.html#projects">Projects</a></p>
 <h1>AI Guard: Validating a Portfolio Risk Engine</h1>
-<p class="sub">VaR backtesting, ablation, pre-specified model selection, code verification and a study of breach clustering</p>
+<p class="sub">VaR backtesting, ablation, pre-specified model selection, GARCH, EVT and LightGBM benchmarks, code verification, a study of breach clustering and what the screen shows users</p>
 <p class="status">Artificial Intelligence &amp; Business Model Laboratory (Prof. Kyoung Jun Lee), team lead of six, September 2025 to present</p>
 <nav class="toc" aria-label="On this page"><a href="#question">Research question</a><a href="#design">Design</a><a href="#findings">Findings</a><a href="#ongoing">Ongoing</a></nav>
 </div>
 <dl class="facts">
   <dt>My role</dt><dd>I led the six-member team building the prototype, designed and ran its statistical validation, re-implemented the estimators and backtest, and ran the clustering study.</dd>
-  <dt>Product</dt><dd>Recomputes a portfolio&rsquo;s one-day VaR and CVaR in Korean won as users add or remove holdings, for individual investors and the institutions that serve them</dd>
+  <dt>Product</dt><dd>Recomputes a portfolio&rsquo;s one-day VaR and CVaR in Korean won as users add or remove holdings, for individual investors and the institutions that serve them, showing losses in won with short downturn scenarios, expected shortfall for structured products and, for bank staff, a customer&rsquo;s risk tolerance next to the portfolio&rsquo;s risk</dd>
   <dt>Data</dt><dd>Daily adjusted closes: a KOSPI 200 ETF (KODEX 200, 2,562 forecast days) and 33 Korean stocks forming 300 random portfolios of 3, 6 and 13 stocks (Dirichlet weights), from 2016 so that March 2020 is included. For a test on new data, 2007&ndash;2015 prices for the 19 of these stocks that pass every data check, all still listed today, so that sample leans toward survivors</dd>
-  <dt>Methods</dt><dd>EWMA volatility, Gaussian, Student-t, historical and filtered historical simulation, CAViaR, Kupiec, Christoffersen and DQ tests with Monte Carlo calibration, simulation power analysis, model confidence set, FZ0 joint VaR&ndash;CVaR scoring, pooled LightGBM and linear quantile regression, ablation, temporal split, date-block bootstrap, a pre-specified test on new data</dd>
+  <dt>Methods</dt><dd>EWMA volatility, Gaussian, Student-t, historical and filtered historical simulation, CAViaR, GARCH-t, GJR-GARCH-t and GARCH-EVT, Kupiec, Christoffersen and DQ tests with Monte Carlo calibration, simulation power analysis, model confidence set, FZ0 joint VaR&ndash;CVaR scoring, pooled LightGBM quantile model tuned on a 2022 validation year and L1-penalized linear quantile regression, ablation, temporal split, date-block bootstrap, a pre-specified test on new data, Monte Carlo and Sobol quasi-Monte Carlo simulation of a structured note, a user survey</dd>
 </dl>
 <div class="keyres"><p class="kh">Key results</p><ul>
   <li>The original Gaussian VaR was breached 70 times in 2,562 days against 26 expected. Filtered historical simulation cut this to 29 and replaced it in the prototype. For users, the loss figure the app says will be exceeded on 1 day in 100 had been exceeded on 2.7 days in 100; with FHS it is 1.1.</li>
   <li>Chosen on 2018&ndash;22 data, it was rejected by the Kupiec test for none of the 300 random portfolios in 2023&ndash;26. The portfolios share 33 stocks and the same trading days, so these are not 300 independent tests, and each test cannot tell 1% from 1.5% (see the power analysis). On unseen 2010&ndash;15 data it kept a 1.16% breach rate. My own re-implementation reproduces the ablation table and both periods&rsquo; rejection rates.</li>
-  <li>Breaches still cluster in some periods. In 2023&ndash;26 almost all of it came from two double crashes, and neither faster volatility nor market-stress features removed it without losing accuracy.</li>
+  <li>Breaches still cluster in some periods. In 2023&ndash;26 almost all of it came from two double crashes. Faster-decaying EWMA volatility (&lambda; = 0.85) and a pooled LightGBM quantile model with market-stress features both reduced clustering but failed more coverage tests, and GARCH and EVT models did not improve on FHS.</li>
+  <li>On a hypothetical three-year structured note, 3.8% of simulated outcomes lost principal, so its 95% VaR showed no loss, while its 95% expected shortfall was 38% of principal. The screen therefore shows expected shortfall alongside VaR for structured products.</li>
 </ul></div>
 
 <h2 id="question">Research question</h2>
@@ -457,6 +458,12 @@ footer{max-width:none;margin:0;border-top:0;background:var(--navy);color:#a9b8d0
   <li>Average tail losses are dominated by a few crash days, so loss alone cannot even exclude the Gaussian model that Kupiec rejects for 71% of portfolios. Here coverage tests separate the models far more sharply than average losses.</li>
 </ul>
 
+<h3>GARCH and EVT benchmarks</h3>
+<ul>
+  <li>Over 2018&ndash;26 on 61 portfolios, GARCH-t, GJR-GARCH-t and GARCH-EVT (a generalized Pareto tail), re-estimated every 63 days on the last 1,000, set VaR lower than FHS and breached more often: Kupiec rejected 39&ndash;56% of portfolios against none for FHS. Their loss differences from FHS all had block-bootstrap intervals that include zero, and their breaches clustered no less.</li>
+  <li>A bootstrap test of losses beyond the forecast expected shortfall rejected the current engine for 5% of portfolios, about the rate expected by chance, against all of them for the Gaussian model and 31&ndash;48% for the GARCH family.</li>
+</ul>
+
 <h3>Market-stress features</h3>
 <div class="tw"><table class="rtable">
   <tr><th>2023&ndash;26, 300 portfolios, 941 days</th><th>Clustered (Christoffersen)</th><th>Kupiec rejected</th><th>Breach rate</th><th>Quantile loss (&times;10<sup>&minus;4</sup>)</th></tr>
@@ -498,7 +505,12 @@ footer{max-width:none;margin:0;border-top:0;background:var(--navy);color:#a9b8d0
   <li>Deviations from the protocol: none in the data rules, models, tests or decision rule. The notebook&rsquo;s protocol-commit field was left empty, so its audit log labels the run &ldquo;REAL_DATA, NOT PREREGISTERED&rdquo;; the protocol SHA-256 it recorded (a7e614cb&hellip;) matches the committed file.</li>
 </ul>
 
+<h3>What the screen shows</h3>
+<p>The first design listed more than twelve risk indicators. To learn which ones investors could use, we surveyed an online investment community and cut the screen to losses in won and short downturn scenarios, each with the plain-language notes shown above. Bank staff can also compare a customer&rsquo;s risk tolerance with the portfolio&rsquo;s risk.</p>
+<p>For structured products the screen adds expected shortfall (CVaR), because VaR can show no loss at all. The test case is a hypothetical three-year autocallable note on one stock: early redemption on six semiannual dates at 90% falling to 75% of the starting price, a 50% knock-in barrier checked continuously, and an 8% annual coupon, simulated over 262,144 geometric Brownian motion paths with 25% volatility and a 6% expected return. In 3.8% of outcomes the note lost principal by maturity, so the 95% VaR of that loss was zero. The 95% expected shortfall was 38% of principal, and when principal was lost the loss averaged 50%. The pricing simulation matches five cases with known answers, uses a Brownian-bridge correction for barrier hits between daily closes, and with Sobol sampling of the six observation dates reaches the same accuracy at about 1/500 of the computation.</p>
+
 <h3>Engineering decision</h3>
+<p>When a user adds or removes holdings, the engine revalues the portfolio on its stored historical scenarios instead of re-running the simulation. In a benchmark on synthetic data this cut the time from 1,686 to 112 microseconds for six assets and from 40,355 to 1,694 for 200, and it keeps the figure stable, since fresh random scenarios moved the VaR by about 2%.</p>
 <p>Incremental revaluation updates only the changed positions instead of revaluing the whole portfolio. Over five repeated benchmark runs it saved 78&ndash;79% of the time at 200 assets, but at six assets, the size of a typical retail portfolio, the difference ranged from &minus;46% to +28% with no consistent gain. Full revaluation already takes milliseconds, so we dropped incremental revaluation from the design.</p>
 
 <h2 id="ongoing">Ongoing</h2>

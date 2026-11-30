@@ -126,6 +126,7 @@ h3.small:first-of-type{margin-top:4px}
 .cvl dt{font-weight:600;color:var(--muted);font-size:.93rem;white-space:nowrap}
 .cvl dd{margin:0}
 .cvl .sub{color:var(--muted);font-size:.92rem}
+.cvl + p.sub{color:var(--muted);font-size:.88rem;margin:8px 0 0}
 .cvl ul.sub{margin:4px 0 0;padding-left:18px}
 .cvl ul.sub li{margin:3px 0}
 @media (max-width:720px){.pub.nothumb{padding-left:0} .cvl{grid-template-columns:76px 1fr;gap:6px 10px}}
@@ -285,7 +286,7 @@ footer a{color:#fff}
 <header class="nav"><div class="in">
   <a class="brand" href="#top">YK <b>Shin</b></a>
   <nav class="links" aria-label="Sections">
-    <a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#news">News</a><a href="#background">Background</a><a href="#skills">Tools</a>
+    <a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#background">Background</a><a href="#skills">Tools</a><a href="#news">News</a>
   </nav>
 </div></header>
 
@@ -294,9 +295,10 @@ footer a{color:#fff}
   <div>
     <h1>Yeong Kyeong (YK) <b>Shin</b></h1>
     <p class="affil">Lab Researcher, Artificial Intelligence &amp; Business Model Laboratory,<br> Kyung Hee University</p>
-    <p class="lead">I build and test models for financial risk, and I check whether their reported skill holds up out of sample, against simple baselines and, where possible, under preregistered protocols.</p>
-    <p>I led the six-member team that built AI Guard, a portfolio risk prototype, and designed and ran the validation of its risk engine. My sole-authored paper on how much of crash early warning is actually early is under review, and I am first author of an NLP study of Korean risk disclosure. Before research I spent 18 months in financial valuation, on DCF impairment tests and on pricing RCPS, convertible bonds and stock options.</p>
-    <p>I received my B.A. in International Studies from Kyung Hee University in 2026 and continue as a researcher in Prof. Kyoung Jun Lee&rsquo;s lab.</p>
+    <p class="lead">I build and validate statistical and machine learning models for financial risk. I test whether their reported skill holds up out of sample and against simple baselines, and I check what a risk figure leaves out before it reaches investors.</p>
+    <p>I led the six-member team behind AI Guard, a portfolio risk prototype, and designed the backtests that moved its engine from Gaussian VaR to filtered historical simulation: the loss the app says will be exceeded on 1 day in 100 had been exceeded on 2.7 days in 100, and after the switch on 1.1. I also benchmarked GARCH, EVT, CAViaR and LightGBM alternatives, none of which matched FHS on coverage tests. To learn what investors could use, we surveyed an online investment community and cut the screen from more than twelve indicators to losses in won and short scenarios.</p>
+    <p>My sole-authored paper, under review, derives an exact decomposition of ROC-AUC into pre-onset warning and in-progress detection, and finds that most of the measured skill of its crash-warning models, on Bitcoin and on 10 stock indices, is detection. As first author of an NLP study of Korean risk disclosure, I designed the measures and built the pipeline that classifies risk sentences in annual reports by semi-supervised learning on sentence embeddings.</p>
+    <p>Before research I spent 18 months in financial valuation, building DCF models for impairment tests and pricing redeemable convertible preferred shares, convertible bonds and stock options by Monte Carlo simulation, with lattice cross-checks for the convertibles. I have passed Level I of the CFA Program. My B.A. (Kyung Hee University, 2026) is in International Studies; my quantitative coursework includes multivariable calculus, linear algebra, stochastic processes and machine learning.</p>
   </div>
   <div class="photo"><img src="assets/profile.jpg" alt="Portrait of Yeong Kyeong Shin" width="480" height="600"></div>
   <div class="social">
@@ -327,13 +329,13 @@ footer a{color:#fff}
     <div class="thumb"><a href="ai-guard.html"><img src="assets/aiguard_breaches.png" alt="KOSPI 200 ETF 99% VaR breaches: about 26 expected, 70 for the Gaussian model, 29 for filtered historical simulation." loading="lazy"></a></div>
     <div>
       <span class="badge proj">Project</span>
-      <p class="title"><a class="tlink" href="ai-guard.html">AI Guard: validating a portfolio risk engine</a></p>
+      <p class="title"><a class="tlink" href="ai-guard.html">AI Guard: is a 99% VaR breached on 1% of days?</a></p>
 
       <p class="venue">AI &amp; Business Model Laboratory, September 2025 to present</p>
       <p class="role"><b>My role:</b> team lead of six. I led the team building the prototype, designed and ran its statistical validation, and re-implemented the estimators and backtest.</p>
-      <p class="highlight">The engine&rsquo;s original Gaussian VaR was breached 70 times in 2,562 days against 26 expected. Filtered historical simulation (FHS) cut this to 29. On unseen 2010&ndash;15 data it breached on 1.16% of portfolio-days (95% interval 0.89% to 1.44%), and in 2023&ndash;26 the Kupiec test rejected its 1% breach rate for none of 300 random portfolios drawn from the same 33 stocks.</p>
-      <dl class="rq"><dt>Product</dt><dd>The app tells users its loss figure will be exceeded on 1 day in 100. Under the original model that happened on 2.7 days in 100; after the switch to FHS, 1.1. The tests also led us to drop incremental revaluation, which showed no consistent speed gain for a typical six-asset portfolio.</dd></dl>
-      <div class="tags"><span class="tag">VaR backtesting</span><span class="tag">Kupiec, Christoffersen, DQ</span><span class="tag">Monte Carlo calibration</span><span class="tag">CAViaR</span><span class="tag">Ablation</span><span class="tag">Temporal split</span></div>
+      <p class="highlight">The engine&rsquo;s original Gaussian VaR was breached 70 times in 2,562 days against 26 expected; filtered historical simulation (FHS) cut this to 29. On unseen 2010&ndash;15 data, FHS breached on 1.16% of portfolio-days (95% interval 0.89% to 1.44%).</p>
+      <dl class="rq"><dt>Models</dt><dd>Faster-decaying EWMA volatility (&lambda; = 0.85) and a LightGBM quantile model pooled over 300 portfolios with market-stress features both reduced clustered breaches but failed more coverage tests. GARCH-t, GJR-GARCH-t and GARCH-EVT did not improve on FHS.</dd><dt>Product</dt><dd>The app tells users its loss figure will be exceeded on 1 day in 100. Under the original model that happened on 2.7 days in 100; after the switch to FHS, 1.1. For structured products it adds expected shortfall: on a hypothetical three-year note, 3.8% of simulated outcomes lost principal, so the 95% VaR showed no loss, while the 95% expected shortfall was 38% of principal. Revaluing on stored scenarios instead of re-running the simulation made a six-asset recalculation about 15 times faster, and the tests led us to drop incremental revaluation, which showed no consistent gain at that size.</dd></dl>
+      <div class="tags"><span class="tag">VaR and ES backtesting</span><span class="tag">Filtered historical simulation</span><span class="tag">GARCH and EVT</span><span class="tag">LightGBM quantile model</span><span class="tag">Kupiec, Christoffersen, DQ</span><span class="tag">Monte Carlo calibration</span><span class="tag">Block bootstrap</span><span class="tag">User survey</span></div>
       <div class="btns"><a class="btn" href="ai-guard.html">Details</a></div>
     </div>
   </article>
@@ -341,13 +343,12 @@ footer a{color:#fff}
     <div class="thumb"><a href="btc-early-warning.html"><img src="assets/btc_outofsample.png" alt="Out of 66 crash episodes, the spectral rule caught 17 and a volatility rule with the same number of alerts caught 14." loading="lazy"></a></div>
     <div>
       <span class="badge proj">Project</span>
-      <p class="title"><a class="tlink" href="btc-early-warning.html">Bitcoin drawdown early warning</a></p>
+      <p class="title"><a class="tlink" href="btc-early-warning.html">Bitcoin drawdown early warning, tested against a volatility rule</a></p>
 
       <p class="venue">FBA Quant project, December 2025 to present, team of three</p>
       <p class="role"><b>My role:</b> I proposed the core signal, rebuilt the system as a tested package, and ran its out-of-sample validation and follow-up studies. Teammates built the original detector.</p>
       <p class="highlight">Out of sample the frozen rule caught 17 of 66 crash episodes and a volatility rule with the same number of alerts caught 14 (McNemar p = 0.58), so the spectral rule performed about the same as the volatility baseline.</p>
-      <dl class="rq"><dt>Follow-up</dt><dd>Whether any warning comes before onset became the question of my sole-authored paper below.</dd></dl>
-      <div class="tags"><span class="tag">FFT features</span><span class="tag">XGBoost</span><span class="tag">Purged time split</span><span class="tag">Surrogate tests</span><span class="tag">HAR forecasting</span><span class="tag">pytest and CI</span></div>
+      <div class="tags"><span class="tag">FFT features</span><span class="tag">XGBoost</span><span class="tag">Logistic baseline</span><span class="tag">Purged time split</span><span class="tag">Equal-budget baseline</span><span class="tag">McNemar test</span><span class="tag">pytest and CI</span></div>
       <div class="btns"><a class="btn" href="btc-early-warning.html">Details</a> </div>
     </div>
   </article>
@@ -366,7 +367,7 @@ footer a{color:#fff}
 
       <p class="highlight">61.5% of the main model&rsquo;s skill above chance comes from crashes already in progress, so most of what looks like early warning is detection.</p>
       <dl class="rq"><dt>Origin</dt><dd>Grew out of my Bitcoin drawdown project (above), whose signal turned out to react mostly to crashes already under way.</dd></dl>
-      <div class="tags"><span class="tag">ROC-AUC decomposition</span><span class="tag">Block bootstrap</span><span class="tag">Monte Carlo nulls</span><span class="tag">Gradient boosting</span><span class="tag">Preregistration</span></div>
+      <div class="tags"><span class="tag">ROC-AUC decomposition</span><span class="tag">Logistic regression</span><span class="tag">Gradient boosting</span><span class="tag">Block bootstrap</span><span class="tag">Monte Carlo nulls</span><span class="tag">Holm correction</span><span class="tag">Preregistration</span></div>
       <div class="btns"><a class="btn" href="crash-early-warning.html">Details</a> <a class="btn" href="https://ssrn.com/abstract=7682931">Preprint</a> <a class="btn" href="https://github.com/ykshin-0831/crash-ews-preonset">Code</a> <a class="btn" href="https://doi.org/10.17605/OSF.IO/TB245">Prospective test (OSF)</a> <a class="btn" href="https://doi.org/10.17605/OSF.IO/BKJUQ">Equity validation (OSF)</a></div>
     </div>
   </article>
@@ -377,10 +378,10 @@ footer a{color:#fff}
       <p class="title"><a class="tlink" href="risk-disclosure-nlp.html">Risk Disclosure Quality and Stock Liquidity: Evidence from Embedding-Based Textual Analysis of Korean Unstructured Corporate Filings</a></p>
       <p class="authors"><b>Yeong Kyeong Shin</b>, Jangho Gil</p>
       <p class="venue">Under external peer review at <i>Asia-Pacific Journal of Accounting &amp; Economics</i>, 2026</p>
-      <p class="role"><b>My role:</b> first author. I wrote the pipeline and ran the full-population analysis.</p>
+      <p class="role"><b>My role:</b> first author. I designed the measures, wrote the pipeline and ran the empirical analysis.</p>
 
       <dl class="rq"><dt>Question</dt><dd>How broad, renewed and firm-specific is the risk disclosure of Korean listed firms, and is it reflected in liquidity, filing-day trading, future volatility and distress?</dd><dt>Follow-up</dt><dd>A paper on MD&amp;A narratives and corporate distress is in preparation (below).</dd></dl>
-      <div class="tags"><span class="tag">Sentence embeddings</span><span class="tag">n-gram Jaccard</span><span class="tag">Panel regression</span><span class="tag">Split-sample tests</span><span class="tag">FDR control</span></div>
+      <div class="tags"><span class="tag">Sentence embeddings</span><span class="tag">Semi-supervised classification</span><span class="tag">n-gram Jaccard</span><span class="tag">Panel regression</span><span class="tag">Split-sample tests</span><span class="tag">FDR control</span><span class="tag">Difference-in-differences</span></div>
       <div class="btns"><a class="btn" href="risk-disclosure-nlp.html">Details</a> </div>
     </div>
   </article>
@@ -398,18 +399,7 @@ footer a{color:#fff}
   </article>
 </section>
 
-<section id="news">
-  <h2>News</h2>
-  <table class="news">
-    <tr><td>Nov 2026</td><td>Re-implemented the AI Guard risk engine validation and tested an explanation of why VaR breaches cluster on unseen 2010&ndash;15 data, under a protocol committed to GitHub before the prices were downloaded (<a href="https://github.com/ykshin-0831/ykshin-0831.github.io/blob/c238bb94639f42fc545499d5b7fa1cf99286fc2c/PROTOCOL_NEWDATA_v1.md">protocol</a>; a public commit, not a registry entry).</td></tr>
-    <tr><td>Nov 2026</td><td>Submitted &ldquo;How Much of Crash Early Warning Is Early?&rdquo; to the <i>Journal of Forecasting</i>, where it is under review. Preprint on <a href="https://ssrn.com/abstract=7682931">SSRN</a>.</td></tr>
-    <tr><td>Nov 2026</td><td>Preregistered a one-year prospective test of frozen crash warning systems, running from December 2026 (<a href="https://doi.org/10.17605/OSF.IO/TB245">OSF</a>).</td></tr>
-    <tr><td>Nov 2026</td><td>Ran the preregistered validation of the crash warning results on 10 equity indices (<a href="https://doi.org/10.17605/OSF.IO/BKJUQ">OSF</a>).</td></tr>
-    <tr><td>Aug 2026</td><td>Submitted our risk disclosure paper with Prof. Jangho Gil to the <i>Asia-Pacific Journal of Accounting &amp; Economics</i>, where it is under external peer review.</td></tr>
-    <tr><td>Dec 2025</td><td>Joined the Asset Pricing Division of FBA Quant and started the Bitcoin drawdown early warning project.</td></tr>
-    <tr><td>Sep 2025</td><td>Joined the AI &amp; Business Model Laboratory as team lead of AI Guard, and began work as a research assistant to Prof. Jangho Gil.</td></tr>
-  </table>
-</section>
+
 
 <section id="background">
   <h2>Background</h2>
@@ -419,6 +409,13 @@ footer a{color:#fff}
     <dt>2026</dt><dd>Academic Excellence Award, College of International Studies, Kyung Hee University <span class="sub">(top 5% of 144 students)</span></dd>
     <dt>2024</dt><dd>Passed Level I of the CFA Program</dd>
   </dl>
+  <h3 class="small">Quantitative coursework</h3>
+  <dl class="cvl">
+    <dt>Mathematics</dt><dd>Calculus II, Multivariable Calculus, Linear Algebra I, Ordinary Differential Equations, Probability (calculus-based), Stochastic Processes and Markov Chains (MATLAB)</dd>
+    <dt>Statistics</dt><dd>Statistics for Social Science (R), Econometrics (Stata)</dd>
+    <dt>Computing</dt><dd>Machine Learning, Database Systems, Data Visualization</dd>
+  </dl>
+  <p class="sub">Taken at Kyung Hee University and, as a non-degree student, at Kyonggi University, UC San Diego and Louisiana State University.</p>
   <h3 class="small">Research experience</h3>
   <dl class="cvl">
     <dt>2025&ndash;present</dt><dd>Artificial Intelligence &amp; Business Model Laboratory, Kyung Hee University (Prof. Kyoung Jun Lee)<br><span class="sub">Joined in September 2025 as one of two undergraduates in a 15-member graduate lab; researcher since graduating in August 2026. Team lead of the AI Guard project, as one of the few lab members with a finance background.</span></dd>
@@ -440,12 +437,26 @@ footer a{color:#fff}
 <section id="skills">
   <h2>Tools</h2>
   <dl class="skills">
+    <dt>Statistics and inference</dt><dd>Forecast evaluation (quantile and QLIKE loss, Clark&ndash;West and Diebold&ndash;Mariano tests, model confidence sets); VaR and ES backtesting (Kupiec, Christoffersen and DQ tests with Monte Carlo calibration, power analysis); multiple testing (Benjamini&ndash;&#8288;Hochberg, Holm, split-sample replication); equivalence tests and minimum detectable effects; panel regression, difference-in-differences and event studies; block bootstrap, permutation and Monte Carlo null tests; preregistration</dd>
+    <dt>Machine learning</dt><dd>Gradient boosting (LightGBM, XGBoost, scikit-learn HistGradientBoosting); regularized logistic and quantile regression; time-aware validation (purged splits, tuning on a held-out year, frozen one-shot evaluation); ROC-AUC decomposition; feature ablation against simple baselines</dd>
+    <dt>NLP</dt><dd>Sentence embeddings (KoSimCSE, BGE-M3, OpenAI <span style="white-space:nowrap">text-embedding-3-small</span>); semi-supervised classification; Korean text processing (KSS, OKT); n-gram Jaccard and TF-IDF similarity; sentiment lexicons</dd>
+    <dt>Quantitative finance</dt><dd>VaR and expected shortfall (filtered historical simulation, GARCH, EVT, CAViaR), EWMA and HAR volatility models, Monte Carlo and Sobol quasi-Monte Carlo pricing, derivatives and Greeks, factor models, mean-variance portfolio optimization</dd>
     <dt>Programming</dt><dd>Python (pandas, NumPy, scikit-learn, matplotlib, xlwings, pytest), SQL (SQLite), R, Stata, MATLAB, Git and GitHub</dd>
-    <dt>Statistics</dt><dd>Panel fixed-effects and first-difference models, HAR volatility forecasting, QLIKE and Clark&ndash;West tests, surrogate, permutation and bootstrap tests, preregistration (OSF), Benjamini&ndash;Hochberg FDR control</dd>
-    <dt>Machine learning and NLP</dt><dd>Gradient-boosted trees (XGBoost), logistic regression, sentence embeddings (KoSimCSE, BGE-M3, OpenAI text-embedding-3-small), Korean text processing (KSS, OKT)</dd>
-    <dt>Quantitative finance</dt><dd>Factor models (CAPM, PCA-based APT, Fama&ndash;French three-factor replication for Korean stocks), derivatives pricing and Greeks, Monte Carlo and stochastic process simulation, VaR and CVaR backtesting (Kupiec, Christoffersen, DQ with Monte Carlo calibration), CAViaR quantile models, mean-variance portfolio optimization</dd>
     <dt>Data</dt><dd>OpenDART, Korea Exchange daily data, Binance minute data, Bloomberg</dd>
   </dl>
+</section>
+
+<section id="news">
+  <h2>News</h2>
+  <table class="news">
+    <tr><td>Nov 2026</td><td>Tested, on unseen 2010&ndash;15 data, an explanation of why AI Guard&rsquo;s VaR breaches cluster, under a protocol committed to GitHub before the prices were downloaded (<a href="https://github.com/ykshin-0831/ykshin-0831.github.io/blob/c238bb94639f42fc545499d5b7fa1cf99286fc2c/PROTOCOL_NEWDATA_v1.md">protocol</a>).</td></tr>
+    <tr><td>Nov 2026</td><td>Submitted &ldquo;How Much of Crash Early Warning Is Early?&rdquo; to the <i>Journal of Forecasting</i>, where it is under review. Preprint on <a href="https://ssrn.com/abstract=7682931">SSRN</a>.</td></tr>
+    <tr><td>Nov 2026</td><td>Preregistered a one-year prospective test of frozen crash warning systems, running from December 2026 (<a href="https://doi.org/10.17605/OSF.IO/TB245">OSF</a>).</td></tr>
+    <tr><td>Nov 2026</td><td>Ran the preregistered validation of the crash warning results on 10 equity indices (<a href="https://doi.org/10.17605/OSF.IO/BKJUQ">OSF</a>).</td></tr>
+    <tr><td>Aug 2026</td><td>Submitted our risk disclosure paper with Prof. Jangho Gil to the <i>Asia-Pacific Journal of Accounting &amp; Economics</i>, where it is under external peer review.</td></tr>
+    <tr><td>Dec 2025</td><td>Joined the Asset Pricing Division of FBA Quant and started the Bitcoin drawdown early warning project.</td></tr>
+    <tr><td>Sep 2025</td><td>Joined the AI &amp; Business Model Laboratory as team lead of AI Guard, and began work as a research assistant to Prof. Jangho Gil.</td></tr>
+  </table>
 </section>
 </main>
 

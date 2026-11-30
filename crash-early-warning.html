@@ -246,7 +246,7 @@ footer{max-width:none;margin:0;border-top:0;background:var(--navy);color:#a9b8d0
 <header class="nav"><div class="in">
   <a class="brand" href="index.html">YK <b>Shin</b></a>
   <nav class="links" aria-label="Sections">
-    <a href="index.html#projects">Projects</a><a href="index.html#papers">Papers</a><a href="index.html#news">News</a><a href="index.html#background">Background</a><a href="index.html#skills">Tools</a>
+    <a href="index.html#projects">Projects</a><a href="index.html#papers">Papers</a><a href="index.html#background">Background</a><a href="index.html#skills">Tools</a><a href="index.html#news">News</a>
   </nav>
 </div></header>
 <main class="detail">
@@ -266,8 +266,8 @@ footer{max-width:none;margin:0;border-top:0;background:var(--navy);color:#a9b8d0
 <dl class="facts">
   <dt>Origin</dt><dd>Grew out of my team project <a href="btc-early-warning.html">Bitcoin Drawdown Early Warning</a>, where a signal I proposed turned out to react mostly to crashes already under way. The project tests one system; this paper asks the general question for any crash warning model, with new models, data and evaluation.</dd>
   <dt>Data</dt><dd>Binance one-minute Bitcoin spot data: 1,750,612 evaluation minutes in the development period (January 2023 to April 2026, 83 crashes) and a one-shot holdout (2018 to 2020, 199 crashes), its first use with this pipeline; the earlier Bitcoin project had checked its spectral rule on January 2018 to September 2020 once, with a different crash definition. Daily data for 10 equity indices, 2005 to 2025.</dd>
-  <dt>Models</dt><dd>Logistic regression, a volatility threshold, VPIN and gradient boosting on 17 features, all frozen before evaluation</dd>
-  <dt>Methods</dt><dd>Exact ROC-AUC decomposition, 7-day block bootstrap, Monte Carlo nulls, sensitivity bounds, preregistration (OSF)</dd>
+  <dt>Models</dt><dd>Logistic regression, a volatility threshold, VPIN and gradient boosting (scikit-learn HistGradientBoosting) on 17 features, all frozen before evaluation, with realized volatility and drawdown baselines</dd>
+  <dt>Methods</dt><dd>Exact ROC-AUC decomposition, AUC within volatility deciles, a label-only feasibility bound, 7-day block bootstrap, Monte Carlo and exact conditional nulls, McNemar tests with Holm correction, sensitivity bounds, preregistration (OSF)</dd>
 </dl>
 
 <h2 id="question">Research question</h2>
@@ -348,8 +348,16 @@ footer{max-width:none;margin:0;border-top:0;background:var(--navy);color:#a9b8d0
   <tr class="grp"><td colspan="2">Ten equity indices, daily 2005 to 2025, 10% crashes, preregistered</td></tr>
   <tr><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mtext>in</mtext></msub></mrow><annotation encoding="application/x-tex">\rho_{\text{in}}</annotation></semantics></math></span></td><td class="n">81% (95% interval 69&ndash;95%)</td></tr>
 </table></div>
-<p>Most measured skill is detection: in the development period the 800 alerts warned of 22 crashes before onset against 6.7 expected by chance, about 2 extra crashes per 100 alerts, and in seven published studies 17&ndash;88% of reconstructed &ldquo;pre-crash&rdquo; labels fall after onset.</p>
+<p>Most measured skill is detection: in the development period the 800 alerts warned of 22 crashes before onset against 6.7 expected by chance, about 2 extra crashes per 100 alerts, and in eight label designs reconstructed from seven published studies, 17&ndash;88% of positives fall after an analogous onset.</p>
 <figure><img src="assets/crash_scores.jpg" alt="Median score percentile of four models around the onset of 83 Bitcoin crashes; scores jump after onset."><figcaption>Median score percentile of the four frozen models around the onset of the 83 development-period crashes. M0: logistic regression on a volatility z-score and the taker-sell share; M1: the volatility z-score alone; M2: VPIN; M3: gradient boosting on 17 features.</figcaption></figure>
+
+<h3>Models against baselines</h3>
+<ul>
+  <li>Before onset, plain 24-hour realized volatility ranked minutes better than any fitted model (AUC 0.709 against 0.673 for the logistic model and 0.654 for gradient boosting). The models&rsquo; small edge over it in standard AUC came from minutes after the fall began.</li>
+  <li>The logistic model warned no more crashes before onset than the volatility threshold alone (22 against 20, exact McNemar p = 0.63). Its pre-onset warnings came a median 25 minutes before onset.</li>
+  <li>Under a 24-hour crash definition, 188 of 218 crashes left no time to warn before onset inside the 30&ndash;240-minute window. There gradient boosting led on the standard AUC (+0.057) but trailed on the pre-onset AUC (&minus;0.090), so under that design the headline metric mostly ranks detection.</li>
+  <li>Under a stylized exit rule the alerts avoided 5.6 basis points each on average, less than a 10-basis-point round trip.</li>
+</ul>
 
 <h2 id="ongoing">Ongoing</h2>
 <ul>
